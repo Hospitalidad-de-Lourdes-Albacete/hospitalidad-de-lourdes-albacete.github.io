@@ -1,6 +1,6 @@
 # Hospitalidad de Lourdes de Albacete
 
-Web en construcción. Por ahora solo sirve para probar el despliegue.
+Web en construcción. Incluye un test: «¿Qué servicio de la Hospitalidad va contigo?» (`test.html`).
 
 ## Verla en local
 
