@@ -12,7 +12,7 @@ Después, abre `http://localhost:8000`.
 
 ## Derechos
 
-Todos los derechos reservados.
+© 2026 Hospitalidad de Lourdes de Albacete. Todos los derechos reservados.
 
 ## Asistencia de IA
 

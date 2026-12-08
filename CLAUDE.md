@@ -3,12 +3,15 @@
 Sitio web estático para la Hospitalidad de Lourdes de Albacete. Solo en español.
 
 **Estado (2026-12-08):** publicados la página provisional (`index.html`) y el test
-(`test.html`, `js/test.js`, `css/estilos.css`). Las fotos de `img/` (`<servicio>-<n>.webp`)
-están **solo en local y no van en la página**: falta confirmar el permiso. Para añadirlas, un
-`<div class="fotos">` en cada `<article>`. Falta el texto de «cómo participar». La parte
+(`test.html`, `js/test.js`, `css/estilos.css`). Falta el texto de «cómo participar». La parte
 informativa no se construye todavía.
 
-- La puntuación del test está en `PUNTOS` (`js/test.js`). Los textos vienen de un PDF de la
+**Fotos (orden expresa):** las pasará quien lleva el proyecto. No pongas ni subas ninguna sin
+su permiso. No uses las del PDF ni los recortes locales de `img/`. Cuando lleguen, van en un
+`<div class="fotos">` dentro del `<article>` de cada servicio.
+
+- Preguntas y puntuación del test: `BANCO` (`js/preguntas.js`); cada partida saca `POR_PARTIDA`
+  (`js/test.js`). Cada pregunta lleva una respuesta por servicio. Los textos vienen de un PDF de la
   organización que **no se sube**: sus imágenes son capturas de móvil con datos personales.
 
 - Repositorio: `Hospitalidad-de-Lourdes-Albacete/hospitalidad-de-lourdes-albacete.github.io`
@@ -35,6 +38,7 @@ HTML, CSS y JavaScript sin dependencias ni build.
 index.html        # estructura y contenido
 css/estilos.css   # variables y estilos
 test.html         # test de servicios
+js/preguntas.js   # banco de preguntas del test
 js/test.js        # lógica del test; el resto de la web se lee sin JS
 img/              # imágenes optimizadas
 docs/             # documentos públicos aprobados (PDF)
