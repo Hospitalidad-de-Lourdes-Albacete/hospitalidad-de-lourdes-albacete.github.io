@@ -5,22 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>¿Qué servicio va contigo? · Hospitalidad de Lourdes de Albacete</title>
   <meta name="description" content="Test para descubrir qué servicio de la Hospitalidad de Lourdes de Albacete va contigo.">
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icono-144.png">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/preguntas.js" defer></script>
   <script src="js/test.js" defer></script>
 </head>
-<body>
+<body class="juego">
   <header>
-    <h1>¿Qué servicio de la Hospitalidad encaja contigo?</h1>
+    <a class="marca" href="./">
+      <img src="img/simbolo.png" width="111" height="144" alt="">
+      <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="./#servicios">Servicios</a>
+      <a href="test.html" aria-current="page">Test</a>
+    </nav>
   </header>
 
   <main>
+    <h1>¿Qué servicio de la Hospitalidad <em>encaja</em> contigo?</h1>
     <p id="intro">Elige la respuesta que más te represente. No hay respuestas correctas ni incorrectas.</p>
     <noscript><p class="aviso">Para hacer el test, activa JavaScript.</p></noscript>
 
     <form id="test" novalidate>
       <div id="avance" hidden>
-        <p id="contador" aria-live="polite"></p>
+        <p id="contador" class="oculto" aria-live="polite"></p>
         <progress id="barra" value="1" aria-labelledby="contador"></progress>
       </div>
 
@@ -38,22 +49,36 @@
 
       <article id="transporte" hidden>
         <h2>¡Tu sitio podría estar en Transporte!</h2>
-        <p>Si te gusta estar en movimiento, afrontar nuevos retos y encontrar soluciones sobre la marcha, este servicio puede encajar contigo. En Transporte acompañamos a los enfermos en sus desplazamientos, ayudándoles a llegar a los diferentes espacios y actividades para que puedan disfrutar de su estancia en Lourdes.</p>
+        <div class="cuerpo">
+          <img src="img/transporte-2.webp" width="729" height="1200" loading="lazy" decoding="async" alt="Voluntarios en círculo, vistos desde abajo, con el cielo de fondo.">
+          <p>Si te gusta estar en movimiento, afrontar nuevos retos y encontrar soluciones sobre la marcha, este servicio puede encajar contigo. En Transporte acompañamos a los enfermos en sus desplazamientos, ayudándoles a llegar a los diferentes espacios y actividades para que puedan disfrutar de su estancia en Lourdes.</p>
+        </div>
+        <img class="foto" src="img/transporte-1.webp" width="800" height="651" loading="lazy" decoding="async" alt="Grupo de voluntarios posando en la explanada, delante de la basílica de Lourdes.">
       </article>
 
       <article id="comedor" hidden>
         <h2>¡Tu sitio podría estar en Comedor!</h2>
-        <p>Si disfrutas trabajando en equipo, aportando ideas y haciendo que las cosas salgan adelante, puede que hayas encontrado tu lugar. En Comedor nos encargamos de preparar y organizar los espacios de comida, servir a los enfermos y ayudar a quienes lo necesitan, cuidando esos pequeños detalles que hacen que se sientan atendidos.</p>
+        <div class="cuerpo">
+          <p>Si disfrutas trabajando en equipo, aportando ideas y haciendo que las cosas salgan adelante, puede que hayas encontrado tu lugar. En Comedor nos encargamos de preparar y organizar los espacios de comida, servir a los enfermos y ayudar a quienes lo necesitan, cuidando esos pequeños detalles que hacen que se sientan atendidos.</p>
+        </div>
+        <img class="foto" src="img/comedor-1.webp" width="800" height="609" loading="lazy" decoding="async" alt="Dos voluntarias sonríen abrazadas a la entrada de un edificio.">
       </article>
 
       <article id="salas" hidden>
         <h2>¡Tu sitio podría estar en Salas!</h2>
-        <p>Si eres una persona atenta, cercana y de las que se fija en los pequeños detalles, este servicio puede ser para ti. En Salas acompañamos a los enfermos en su día a día, ofreciéndoles apoyo y ayuda en tareas cotidianas como vestirse, asearse o preparar su habitación.</p>
+        <div class="cuerpo">
+          <p>Si eres una persona atenta, cercana y de las que se fija en los pequeños detalles, este servicio puede ser para ti. En Salas acompañamos a los enfermos en su día a día, ofreciéndoles apoyo y ayuda en tareas cotidianas como vestirse, asearse o preparar su habitación.</p>
+        </div>
+        <img class="foto" src="img/salas-1.webp" width="800" height="900" loading="lazy" decoding="async" alt="Voluntarios llevan carros azules durante un recorrido por el santuario.">
       </article>
 
       <article id="liturgia" hidden>
         <h2>¡Tu sitio podría estar en Liturgia!</h2>
-        <p>Si te gusta transmitir, crear y dar significado a los momentos importantes, quizá Liturgia sea tu lugar. En este servicio preparamos y acompañamos las celebraciones religiosas, cuidando cada detalle para que los enfermos puedan vivir y disfrutar esos momentos de fe.</p>
+        <div class="cuerpo">
+          <img src="img/liturgia-2.webp" width="799" height="1200" loading="lazy" decoding="async" alt="Una voluntaria lleva la bandera de España en una procesión.">
+          <p>Si te gusta transmitir, crear y dar significado a los momentos importantes, quizá Liturgia sea tu lugar. En este servicio preparamos y acompañamos las celebraciones religiosas, cuidando cada detalle para que los enfermos puedan vivir y disfrutar esos momentos de fe.</p>
+        </div>
+        <img class="foto" src="img/liturgia-1.webp" width="1000" height="666" loading="lazy" decoding="async" alt="Voluntarios portan el cartel de Albacete, el estandarte de la Hospitalidad y las banderas.">
       </article>
 
       <div class="botones">

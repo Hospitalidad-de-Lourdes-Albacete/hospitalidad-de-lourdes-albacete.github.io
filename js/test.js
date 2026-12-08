@@ -55,6 +55,7 @@ function mostrarPregunta(numero) {
   actual = numero;
   preguntas.forEach((pregunta, i) => { pregunta.hidden = i !== numero; });
   anterior.hidden = numero === 0;
+  intro.hidden = numero > 0;
   siguiente.textContent = numero === preguntas.length - 1 ? 'Ver resultado' : 'Siguiente';
   contador.textContent = `Pregunta ${numero + 1} de ${preguntas.length}`;
   barra.value = numero + 1;

@@ -6,9 +6,9 @@ Sitio web estático para la Hospitalidad de Lourdes de Albacete. Solo en españo
 (`test.html`, `js/test.js`, `css/estilos.css`). Falta el texto de «cómo participar». La parte
 informativa no se construye todavía.
 
-**Fotos (orden expresa):** las pasará quien lleva el proyecto. No pongas ni subas ninguna sin
-su permiso. No uses las del PDF ni los recortes locales de `img/`. Cuando lleguen, van en un
-`<div class="fotos">` dentro del `<article>` de cada servicio.
+**Fotos (orden expresa):** no pongas ni subas ninguna sin permiso de quien lleva el proyecto.
+Autorizadas: `img/*.webp`. No añadas avisos de autorización en la web. Cada foto nueva necesita
+permiso. Los originales `.jpeg` no se suben.
 
 - Preguntas y puntuación del test: `BANCO` (`js/preguntas.js`); cada partida saca `POR_PARTIDA`
   (`js/test.js`). Cada pregunta lleva una respuesta por servicio. Los textos vienen de un PDF de la
@@ -18,6 +18,19 @@ su permiso. No uses las del PDF ni los recortes locales de `img/`. Cuando llegue
 - Web: https://hospitalidad-de-lourdes-albacete.github.io/ (GitHub Pages desde `deployment`)
 - Tendrá dos partes: una informativa y un test que orienta sobre en qué servicio encaja mejor
   cada persona.
+
+## Diseño
+
+Paleta «Luz de vela»: fondo blanco; ámbar y marrón en detalles, botones y respuesta elegida.
+Respuestas con aspecto de botón. Variables en `css/estilos.css`; letras autoalojadas en `fonts/`
+(Cormorant Garamond y Source Sans 3, OFL). En móvil, compacto.
+
+- Símbolo: el emblema de la web oficial (https://hospitalidadlourdesalbacete.org/), en
+  `img/simbolo.png`, `img/favicon.png` e `img/icono-144.png`.
+- En los resultados el título va aparte: nunca sobre una foto.
+- **Fotos solo en los resultados del test. Nunca en la portada ni en la lista de servicios.**
+- No gustan: azules, colores pastel, grandes paneles de color, arcos o semibóvedas, fondos
+  oscuros ni rótulos pequeños encima de los títulos.
 
 ## Por confirmar (no darlo por hecho)
 
@@ -69,13 +82,12 @@ Flujo: `dev` → `main` → `deployment`. Pasar de una rama a otra solo cuando s
 ```
 git worktree add "$TEMP/publicar" deployment
 cd "$TEMP/publicar"
-git rm -rq . && git checkout main -- index.html test.html css js
+git rm -rq . && git checkout main -- index.html test.html css js img fonts
 git commit -m "Publicar: <qué cambia>" && git push
 cd - && git worktree remove "$TEMP/publicar"
 ```
 
-Si la web necesita un archivo o carpeta nuevos (por ejemplo `img/`), añádelo a esa lista.
-`img/` está excluida en `.git/info/exclude` hasta que se confirme el permiso de las fotos.
+Si la web usa `img/`, añádela a esa lista. Otras carpetas nuevas, igual.
 
 ## Arquitectura propuesta
 

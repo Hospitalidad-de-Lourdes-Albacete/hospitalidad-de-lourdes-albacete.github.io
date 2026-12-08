@@ -10,19 +10,20 @@ personas mayores o con baja visión.
 
 ## Sistema de diseño
 
-**Todavía no existe.** Antes de crearlo, pide logotipo, colores corporativos y fotos. No
-inventes un logotipo ni uses emblemas ajenos. Una vez creado en `css/estilos.css`, reutilízalo
-y no añadas valores sueltos.
-
-Variables propuestas en `:root` (los colores se deciden con la asociación):
+Paleta «Luz de vela», definida en `css/estilos.css`. Reutilízala.
 
 | Variable | Uso |
 |---|---|
-| `--color-fondo`, `--color-superficie` | fondos de página y de tarjetas |
-| `--color-texto`, `--color-texto-suave` | texto principal y secundario |
-| `--color-marca`, `--color-borde`, `--color-foco` | acento, separadores, foco |
+| `--color-fondo`, `--color-texto`, `--color-texto-suave` | blanco y texto |
+| `--color-acento` | palabra destacada y avisos |
+| `--color-llama`, `--color-llama-oscura` | botones, respuesta elegida, filetes, relieve |
+| `--color-borde`, `--color-borde-control`, `--color-foco` | separadores, controles, foco |
 | `--esp-1` … `--esp-8` | 4, 8, 12, 16, 24, 32, 48, 64 px |
-| `--radio`, `--sombra`, `--fuente` | forma y tipografía |
+| `--radio`, `--sombra` | forma y relieve |
+| `--fuente-titulo`, `--fuente` | Cormorant Garamond y Source Sans 3, en `fonts/` |
+
+Símbolo oficial en `img/simbolo.png`. Títulos nunca sobre fotos. Fotos solo en los resultados. Sin azules, pasteles, grandes paneles de color, arcos, fondos
+oscuros ni rótulos encima de los títulos.
 
 ## Reglas
 
@@ -33,7 +34,7 @@ Variables propuestas en `:root` (los colores se deciden con la asociación):
    Sobre fotos, añade un velo que garantice el contraste.
 4. **Foco visible** con `:focus-visible`. Nunca `outline: none` sin sustituto.
 5. **Tipografía**: base ≥ 18 px, en `rem`; interlineado ≈ 1,6; líneas de 60–70 caracteres.
-   Fuentes del sistema o, como mucho, una familia autoalojada con dos pesos.
+   Solo las dos familias de `fonts/`.
 6. **Espaciado** en escala de 4/8 px.
 7. **Táctil**: botones y enlaces de navegación de al menos 44 × 44 px.
 8. **Móvil primero**: estilos base para móvil y `@media (min-width: …)` para ampliar.

@@ -30,8 +30,8 @@ Performance; Lighthouse no lo da. No instales herramientas sin preguntar.
 
 ## Fuentes y código
 
-- Preferir fuentes del sistema. Como mucho una familia y dos pesos, en WOFF2 autoalojado con
-  `font-display: swap`.
+- Solo las dos familias aprobadas, en WOFF2 autoalojado (`fonts/`) con `font-display: swap`.
+  No añadir más.
 - Un CSS y un JS (`<script src="js/main.js" defer>`). Sin librerías.
 - Animar solo `transform` y `opacity`.
 
