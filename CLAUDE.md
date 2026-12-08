@@ -18,6 +18,9 @@ permiso. Los originales `.jpeg` no se suben.
 - Web: https://hospitalidad-de-lourdes-albacete.github.io/ (GitHub Pages desde `deployment`)
 - Tendrá dos partes: una informativa y un test que orienta sobre en qué servicio encaja mejor
   cada persona.
+- **La información es lo principal y el test es secundario.** La portada actual, centrada en el
+  test, es provisional: `index.html` tendrá una sección de información y el test quedará como un
+  acceso discreto.
 
 ## Diseño
 
