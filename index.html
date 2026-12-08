@@ -5,17 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hospitalidad de Lourdes de Albacete</title>
   <meta name="description" content="Web de la Hospitalidad de Lourdes de Albacete, en construcción.">
-  <style>
-    body { margin: 0; padding: 32px 16px; font: 1.125rem/1.6 system-ui, sans-serif; text-align: center; color: #1f2933; background: #fff; }
-    footer { margin-top: 48px; font-size: 1rem; color: #52606d; }
-  </style>
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icono-144.png">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="inicio">
+  <header>
+    <a class="marca" href="./">
+      <img src="img/simbolo.png" width="111" height="144" alt="">
+      <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="./#servicios">Servicios</a>
+      <a href="test.html">Test</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Hospitalidad de Lourdes de Albacete</h1>
-    <p>Página en construcción.</p>
-    <p><a href="test.html">¿Qué servicio de la Hospitalidad va contigo? Haz el test</a></p>
+    <div class="portada">
+      <div>
+        <h1>¿Qué servicio <em>encaja</em> contigo?</h1>
+        <p>Elige la respuesta que más te represente. No hay respuestas correctas ni incorrectas.</p>
+        <a class="boton" href="test.html">Hacer el test</a>
+      </div>
+    </div>
+    <section id="servicios" aria-labelledby="t-servicios">
+      <h2 id="t-servicios" class="oculto">Servicios</h2>
+      <article>
+        <div>
+          <h3>Transporte</h3>
+          <p>Acompañamos a los enfermos en sus desplazamientos.</p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3>Comedor</h3>
+          <p>Preparamos los espacios de comida y servimos a los enfermos.</p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3>Salas</h3>
+          <p>Acompañamos a los enfermos en su día a día.</p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3>Liturgia</h3>
+          <p>Preparamos y acompañamos las celebraciones religiosas.</p>
+        </div>
+      </article>
+    </section>
   </main>
+
   <footer>
     <p>© 2026 Hospitalidad de Lourdes de Albacete. Todos los derechos reservados.</p>
     <p>Página creada con asistencia de IA (Claude Sonnet 5.5).</p>
