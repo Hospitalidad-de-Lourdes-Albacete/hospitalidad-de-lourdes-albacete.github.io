@@ -6,118 +6,25 @@
   <title>¿Qué servicio va contigo? · Hospitalidad de Lourdes de Albacete</title>
   <meta name="description" content="Test para descubrir qué servicio de la Hospitalidad de Lourdes de Albacete va contigo.">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/preguntas.js" defer></script>
   <script src="js/test.js" defer></script>
 </head>
 <body>
   <header>
-    <h1>¿Qué servicio de la Hospitalidad va contigo?</h1>
+    <h1>¿Qué servicio de la Hospitalidad encaja contigo?</h1>
   </header>
 
   <main>
-    <p id="intro">Elige la respuesta que más te represente. No hay respuestas correctas ni incorrectas. ¡Déjate llevar!</p>
-    <noscript><p class="aviso">Para ver tu resultado, activa JavaScript.</p></noscript>
+    <p id="intro">Elige la respuesta que más te represente. No hay respuestas correctas ni incorrectas.</p>
+    <noscript><p class="aviso">Para hacer el test, activa JavaScript.</p></noscript>
 
     <form id="test" novalidate>
       <div id="avance" hidden>
         <p id="contador" aria-live="polite"></p>
-        <progress id="barra" max="12" value="1" aria-labelledby="contador"></progress>
+        <progress id="barra" value="1" aria-labelledby="contador"></progress>
       </div>
 
-      <fieldset tabindex="-1">
-        <legend>1. Te encuentras una puerta misteriosa en mitad de un paseo. ¿Qué haces?</legend>
-        <label><input type="radio" name="p1" value="0"> La abro. La curiosidad puede conmigo.</label>
-        <label><input type="radio" name="p1" value="1"> Busco alguna pista antes de tocar nada.</label>
-        <label><input type="radio" name="p1" value="2"> Me imagino qué puede haber detrás.</label>
-        <label><input type="radio" name="p1" value="3"> Llamo a alguien para que venga a descubrirlo conmigo.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>2. Si pudieras añadir una nueva celebración al calendario, ¿cuál inventarías?</legend>
-        <label><input type="radio" name="p2" value="0"> El Día de hacer algo por primera vez.</label>
-        <label><input type="radio" name="p2" value="1"> El Día de agradecer las pequeñas cosas.</label>
-        <label><input type="radio" name="p2" value="2"> El Día de reunirse sin necesidad de tener un motivo.</label>
-        <label><input type="radio" name="p2" value="3"> El Día de no tener ninguna obligación.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>3. Estás en un karaoke y te toca elegir canción. ¿Cuál sería tu estrategia?</legend>
-        <label><input type="radio" name="p3" value="0"> Elegir una que todo el mundo conozca.</label>
-        <label><input type="radio" name="p3" value="1"> Apostar por una canción que nadie se espere.</label>
-        <label><input type="radio" name="p3" value="2"> Hacer una interpretación dramática, aunque desafine.</label>
-        <label><input type="radio" name="p3" value="3"> Elegir una que tenga un significado especial.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>4. ¿Qué premio te haría más ilusión ganar?</legend>
-        <label><input type="radio" name="p4" value="0"> Un viaje sorpresa.</label>
-        <label><input type="radio" name="p4" value="1"> Una experiencia que puedas compartir con alguien.</label>
-        <label><input type="radio" name="p4" value="2"> Un año entero de aprender cosas nuevas.</label>
-        <label><input type="radio" name="p4" value="3"> Un premio que reconozca algo que has conseguido con esfuerzo.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>5. Te despiertas y descubres que puedes entender a los animales. ¿A quién preguntarías primero?</legend>
-        <label><input type="radio" name="p5" value="0"> A una paloma, porque seguro que sabe todos los cotilleos de la ciudad.</label>
-        <label><input type="radio" name="p5" value="1"> A un perro, para saber qué piensa de sus humanos.</label>
-        <label><input type="radio" name="p5" value="2"> A un gato, porque probablemente tenga una opinión sobre todo.</label>
-        <label><input type="radio" name="p5" value="3"> A una tortuga, para descubrir cuál es su secreto para vivir tan tranquila.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>6. Si tuvieras que participar en un programa de televisión, ¿cuál escogerías?</legend>
-        <label><input type="radio" name="p6" value="0"> Un concurso de preguntas y cultura general.</label>
-        <label><input type="radio" name="p6" value="1"> Un programa de aventuras y pruebas.</label>
-        <label><input type="radio" name="p6" value="2"> Un concurso de talentos.</label>
-        <label><input type="radio" name="p6" value="3"> Un programa donde hay que convivir y superar retos en grupo.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>7. Tienes una tarde libre y decides hacer algo que nunca has hecho. ¿Qué eliges?</legend>
-        <label><input type="radio" name="p7" value="0"> Entrar en una actividad o taller por pura curiosidad.</label>
-        <label><input type="radio" name="p7" value="1"> Coger transporte y visitar un lugar cercano.</label>
-        <label><input type="radio" name="p7" value="2"> Aprender una habilidad creativa.</label>
-        <label><input type="radio" name="p7" value="3"> Participar en algún plan colectivo.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>8. ¿Qué superpoder sería más útil en tu día a día?</legend>
-        <label><input type="radio" name="p8" value="0"> Poder detener el tiempo durante diez minutos.</label>
-        <label><input type="radio" name="p8" value="1"> Recordar absolutamente todo.</label>
-        <label><input type="radio" name="p8" value="2"> Saber siempre qué decir en cada momento.</label>
-        <label><input type="radio" name="p8" value="3"> Poder aparecer instantáneamente en cualquier lugar.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>9. Imagina que encuentras una caja con objetos de otra época. ¿Qué te gustaría encontrar?</legend>
-        <label><input type="radio" name="p9" value="0"> Una carta antigua con una historia desconocida.</label>
-        <label><input type="radio" name="p9" value="1"> Un mapa de un lugar que ya no existe.</label>
-        <label><input type="radio" name="p9" value="2"> Fotografías de personas y momentos del pasado.</label>
-        <label><input type="radio" name="p9" value="3"> Un objeto extraño cuyo uso nadie conoce.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>10. ¿Cuál de estas situaciones te representa más?</legend>
-        <label><input type="radio" name="p10" value="0"> Me gusta encontrar soluciones cuando algo no sale como esperaba.</label>
-        <label><input type="radio" name="p10" value="1"> Me fijo en cosas que a los demás suelen pasarles desapercibidas.</label>
-        <label><input type="radio" name="p10" value="2"> Me encanta dar ideas y hacer que los planes sean diferentes.</label>
-        <label><input type="radio" name="p10" value="3"> Disfruto cuando consigo que algo salga adelante en equipo.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>11. Si pudieras viajar en el tiempo, ¿a qué momento irías?</legend>
-        <label><input type="radio" name="p11" value="0"> Al futuro, para ver cómo será el mundo.</label>
-        <label><input type="radio" name="p11" value="1"> A una época histórica que siempre me ha llamado la atención.</label>
-        <label><input type="radio" name="p11" value="2"> A un recuerdo de mi infancia para volver a vivirlo.</label>
-        <label><input type="radio" name="p11" value="3"> A un momento importante de la vida de alguien que admiro.</label>
-      </fieldset>
-
-      <fieldset tabindex="-1">
-        <legend>12. Elige una frase que te gustaría que te acompañase siempre.</legend>
-        <label><input type="radio" name="p12" value="0"> «No hace falta tenerlo todo claro para empezar».</label>
-        <label><input type="radio" name="p12" value="1"> «La vida está hecha de momentos, no de planes perfectos».</label>
-        <label><input type="radio" name="p12" value="2"> «Siempre hay una forma diferente de hacer las cosas».</label>
-        <label><input type="radio" name="p12" value="3"> «Lo importante no es llegar primero, sino llegar juntos».</label>
-      </fieldset>
+      <div id="preguntas"></div>
 
       <p id="error" class="aviso" role="alert"></p>
       <div id="botones" class="botones" hidden>
@@ -130,22 +37,22 @@
       <p id="empate" hidden>Hay empate. Estos servicios van contigo:</p>
 
       <article id="transporte" hidden>
-        <h2><span aria-hidden="true">🚐</span> ¡Tu sitio podría estar en Transporte!</h2>
+        <h2>¡Tu sitio podría estar en Transporte!</h2>
         <p>Si te gusta estar en movimiento, afrontar nuevos retos y encontrar soluciones sobre la marcha, este servicio puede encajar contigo. En Transporte acompañamos a los enfermos en sus desplazamientos, ayudándoles a llegar a los diferentes espacios y actividades para que puedan disfrutar de su estancia en Lourdes.</p>
       </article>
 
       <article id="comedor" hidden>
-        <h2><span aria-hidden="true">🍽️</span> ¡Tu sitio podría estar en Comedor!</h2>
+        <h2>¡Tu sitio podría estar en Comedor!</h2>
         <p>Si disfrutas trabajando en equipo, aportando ideas y haciendo que las cosas salgan adelante, puede que hayas encontrado tu lugar. En Comedor nos encargamos de preparar y organizar los espacios de comida, servir a los enfermos y ayudar a quienes lo necesitan, cuidando esos pequeños detalles que hacen que se sientan atendidos.</p>
       </article>
 
       <article id="salas" hidden>
-        <h2><span aria-hidden="true">🛏️</span> ¡Tu sitio podría estar en Salas!</h2>
+        <h2>¡Tu sitio podría estar en Salas!</h2>
         <p>Si eres una persona atenta, cercana y de las que se fija en los pequeños detalles, este servicio puede ser para ti. En Salas acompañamos a los enfermos en su día a día, ofreciéndoles apoyo y ayuda en tareas cotidianas como vestirse, asearse o preparar su habitación.</p>
       </article>
 
       <article id="liturgia" hidden>
-        <h2><span aria-hidden="true">🕊️</span> ¡Tu sitio podría estar en Liturgia!</h2>
+        <h2>¡Tu sitio podría estar en Liturgia!</h2>
         <p>Si te gusta transmitir, crear y dar significado a los momentos importantes, quizá Liturgia sea tu lugar. En este servicio preparamos y acompañamos las celebraciones religiosas, cuidando cada detalle para que los enfermos puedan vivir y disfrutar esos momentos de fe.</p>
       </article>
 
@@ -157,6 +64,7 @@
 
   <footer>
     <p><a href="./">Volver al inicio</a></p>
+    <p>© 2026 Hospitalidad de Lourdes de Albacete. Todos los derechos reservados.</p>
     <p>Página creada con asistencia de IA (Claude Sonnet 5.5).</p>
   </footer>
 </body>

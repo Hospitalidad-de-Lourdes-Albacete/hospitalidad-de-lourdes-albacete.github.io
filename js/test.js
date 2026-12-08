@@ -1,15 +1,11 @@
 // Test de servicios. Todo se calcula en el navegador: no se guarda ni se envía nada.
 
-// Una fila por pregunta; cada columna es la respuesta (A, B, C, D).
-// T = Transporte, C = Comedor, S = Salas, L = Liturgia.
-const PUNTOS = [
-  'TCLS', 'TLCS', 'CTSL', 'TSCL', 'CSLT', 'CTLS',
-  'STLC', 'TCSL', 'LTSC', 'TSLC', 'TCSL', 'SLTC'
-];
+// Las preguntas están en preguntas.js (BANCO).
+const POR_PARTIDA = 12;
 const SERVICIOS = { T: 'transporte', C: 'comedor', S: 'salas', L: 'liturgia' };
 
 const test = document.getElementById('test');
-const preguntas = test.querySelectorAll('fieldset');
+const contenedor = document.getElementById('preguntas');
 const anterior = document.getElementById('anterior');
 const siguiente = document.getElementById('siguiente');
 const contador = document.getElementById('contador');
@@ -17,7 +13,43 @@ const barra = document.getElementById('barra');
 const error = document.getElementById('error');
 const intro = document.getElementById('intro');
 const resultado = document.getElementById('resultado');
+let preguntas = [];
 let actual = 0;
+
+// Copia desordenada de una lista (Fisher-Yates).
+function barajar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+function crearPregunta({ texto, respuestas, puntos }, numero) {
+  const pregunta = document.createElement('fieldset');
+  pregunta.tabIndex = -1;
+  const titulo = document.createElement('legend');
+  titulo.textContent = `${numero}. ${texto}`;
+  const opciones = respuestas.map((respuesta, i) => {
+    const etiqueta = document.createElement('label');
+    const opcion = document.createElement('input');
+    opcion.type = 'radio';
+    opcion.name = `p${numero}`;
+    opcion.value = puntos[i];
+    etiqueta.append(opcion, ` ${respuesta}`);
+    return etiqueta;
+  });
+  pregunta.append(titulo, ...barajar(opciones));
+  return pregunta;
+}
+
+function nuevaPartida() {
+  preguntas = barajar(BANCO).slice(0, POR_PARTIDA).map((datos, i) => crearPregunta(datos, i + 1));
+  contenedor.replaceChildren(...preguntas);
+  barra.max = preguntas.length;
+  mostrarPregunta(0);
+}
 
 function mostrarPregunta(numero) {
   actual = numero;
@@ -34,15 +66,23 @@ function irA(numero) {
   preguntas[numero].focus();
 }
 
-// Devuelve los servicios con más puntos (varios si hay empate).
-function ganadores() {
-  const total = { T: 0, C: 0, S: 0, L: 0 };
-  PUNTOS.forEach((fila, i) => {
-    const marcada = test.querySelector(`input[name="p${i + 1}"]:checked`);
-    total[fila[marcada.value]] += 1;
+// Afinidad de cada servicio, en %: (puntos obtenidos / número de preguntas) × 100.
+// Es un dato interno: no se muestra en pantalla.
+function afinidades() {
+  const puntos = { T: 0, C: 0, S: 0, L: 0 };
+  test.querySelectorAll('input:checked').forEach((marcada) => {
+    puntos[marcada.value] += 1;
   });
-  const maximo = Math.max(...Object.values(total));
-  return Object.keys(total).filter((letra) => total[letra] === maximo);
+  return Object.fromEntries(
+    Object.entries(puntos).map(([letra, n]) => [letra, (n / preguntas.length) * 100])
+  );
+}
+
+// Devuelve los servicios con mayor afinidad (varios si hay empate).
+function ganadores() {
+  const afinidad = afinidades();
+  const maxima = Math.max(...Object.values(afinidad));
+  return Object.keys(afinidad).filter((letra) => afinidad[letra] === maxima);
 }
 
 function mostrarResultado() {
@@ -71,14 +111,13 @@ test.addEventListener('change', () => { error.textContent = ''; });
 anterior.addEventListener('click', () => irA(actual - 1));
 
 document.getElementById('repetir').addEventListener('click', () => {
-  test.reset();
   test.hidden = false;
   intro.hidden = false;
   resultado.hidden = true;
-  irA(0);
+  nuevaPartida();
+  preguntas[0].focus();
 });
 
-test.reset();
 document.getElementById('avance').hidden = false;
 document.getElementById('botones').hidden = false;
-mostrarPregunta(0);
+nuevaPartida();
