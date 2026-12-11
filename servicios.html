@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="inicio tema">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header>
     <a class="marca" href="./">
-      <img src="img/simbolo.png" width="111" height="144" alt="">
+      <img src="img/simbolo.png" width="68" height="88" alt="">
       <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
     </a>
     <nav aria-label="Principal">
@@ -24,7 +25,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section id="servicios" aria-labelledby="t-servicios">
       <div class="cabecera-tema">
         <h1 id="t-servicios">Los servicios de la Hospitalidad</h1>
@@ -33,70 +34,98 @@
       <details class="servicio-plegable" id="transporte">
         <summary>
           <span class="s-icono"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="4" r="1.6"/><path d="M9 7v6h6l2.5 5.5"/><path d="M9 10h5"/><circle cx="10" cy="16.5" r="5"/></svg></span>
-          <span class="s-cuerpo"><h2 class="s-titulo">Transporte y material</h2><span class="s-texto">Lleva a los enfermos y prepara los carros.</span></span>
+          <h2 class="s-titulo">Transporte y material</h2>
+          <span class="s-texto">Lleva a los enfermos y prepara los carros.</span>
           <span class="s-boton" aria-hidden="true"></span>
         </summary>
         <div class="s-detalle">
-          <div>
-          <p>Es uno de los pilares de la peregrinación. Su trabajo tiene dos partes:</p>
-          <h3>Transporte interno</h3>
-          <p>Solo lo hace el equipo de Transporte. Lleva a los enfermos dentro del Accueil Notre&#8209;Dame, el hospital donde se alojan: al comedor, de vuelta a sus habitaciones y a donde haga falta. También prepara todos los carros.</p>
-          <h3>Transporte externo</h3>
-          <p>Lo hacen todos los voluntarios. Con esos carros, llevan a los enfermos a los actos y celebraciones, con comodidad y seguridad.</p>
+          <div class="s-info">
+            <p class="s-intro">Es uno de los pilares de la peregrinación. Su trabajo tiene dos partes.</p>
+            <div class="s-partes">
+              <div class="s-parte">
+                <h3>Transporte interno</h3>
+                <p class="s-pildora">Solo el equipo de Transporte</p>
+                <p>Lleva a los enfermos dentro del Accueil Notre&#8209;Dame, el hospital donde se alojan: al comedor, de vuelta a sus habitaciones y a donde haga falta. También prepara todos los carros.</p>
+              </div>
+              <div class="s-parte">
+                <h3>Transporte externo</h3>
+                <p class="s-pildora">Todos los voluntarios</p>
+                <p>Con esos carros, llevan a los enfermos a los actos y celebraciones, con comodidad y seguridad.</p>
+              </div>
+            </div>
           </div>
-          <img src="img/transporte-1.webp" width="800" height="900" alt="Voluntarios llevan carros azules durante un recorrido por el santuario." loading="lazy" decoding="async">
+          <img src="img/transporte-1.webp" width="693" height="520" alt="Dos voluntarios con pañoleta caminan entre carros azules durante un recorrido por el santuario." loading="lazy" decoding="async">
         </div>
       </details>
       <details class="servicio-plegable" id="comedor">
         <summary>
           <span class="s-icono"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3v6a2 2 0 0 0 4 0V3"/><path d="M9 3v18"/><path d="M17 3c-2.2 2-2.2 8 0 9.5V21"/></svg></span>
-          <span class="s-cuerpo"><h2 class="s-titulo">Comedor</h2><span class="s-texto">Sirve las comidas y acompaña a los enfermos en la mesa.</span></span>
+          <h2 class="s-titulo">Comedor</h2>
+          <span class="s-texto">Sirve las comidas y acompaña a los enfermos en la mesa.</span>
           <span class="s-boton" aria-hidden="true"></span>
         </summary>
         <div class="s-detalle">
-          <div>
-          <p>Prepara el comedor y sirve las comidas, pero su labor va mucho más allá:</p>
-          <ul>
-            <li>Ayuda a quien lo necesita: a cortar los alimentos, a acercar los cubiertos o a comer.</li>
-            <li>Comparte la conversación y hace que la comida sea un momento agradable.</li>
-          </ul>
-          <p>Suele haber tres o cuatro jóvenes; el resto del equipo son adultos y profesionales de enfermería. Es de los últimos en sentarse a comer: primero van los enfermos.</p>
+          <div class="s-info">
+            <p class="s-intro">Prepara el comedor y sirve las comidas, pero su labor va mucho más allá.</p>
+            <ul class="s-lista">
+              <li>Ayuda a quien lo necesita: a cortar los alimentos, a acercar los cubiertos o a comer.</li>
+              <li>Comparte la conversación y hace que la comida sea un momento agradable.</li>
+            </ul>
+            <p class="s-dato"><span class="cifra">3&#8211;4</span><span>jóvenes suele haber en el servicio; el resto del equipo son adultos y profesionales de enfermería.</span></p>
+            <p class="s-nota">Es de los últimos en sentarse a comer: primero van los enfermos.</p>
           </div>
-          <img src="img/comedor-1.webp" width="800" height="609" alt="Dos voluntarias sonríen abrazadas a la entrada de un edificio." loading="lazy" decoding="async">
+          <img src="img/comedor-1.webp" width="560" height="420" alt="Una joven scout y una hospitalaria sonríen abrazadas a la entrada de un edificio." loading="lazy" decoding="async">
         </div>
       </details>
       <details class="servicio-plegable" id="liturgia">
         <summary>
           <span class="s-icono"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c1.8 1.8 1.8 3.8 0 5.2-1.8-1.4-1.8-3.4 0-5.2z"/><rect x="9" y="10" width="6" height="11" rx="1"/><path d="M7 21h10"/></svg></span>
-          <span class="s-cuerpo"><h2 class="s-titulo">Liturgia</h2><span class="s-texto">Prepara las celebraciones religiosas.</span></span>
+          <h2 class="s-titulo">Liturgia</h2>
+          <span class="s-texto">Prepara las celebraciones religiosas.</span>
           <span class="s-boton" aria-hidden="true"></span>
         </summary>
         <div class="s-detalle">
-          <div>
-          <p>Organiza los espacios y materiales de cada celebración y ayuda a los sacerdotes en lo que necesiten. Durante los actos, está pendiente de que todo salga bien.</p>
-          <p>Es un servicio importante, porque las celebraciones son parte esencial de la experiencia de Lourdes: momentos de oración, encuentro y fe para enfermos y voluntarios.</p>
+          <div class="s-info">
+            <p class="s-intro">Prepara y colabora en las celebraciones religiosas de la peregrinación.</p>
+            <ul class="s-lista">
+              <li>Organiza los espacios y materiales de cada celebración.</li>
+              <li>Ayuda a los sacerdotes en lo que necesiten.</li>
+              <li>Durante los actos, está pendiente de que todo salga bien.</li>
+            </ul>
+            <p class="s-nota">Las celebraciones son parte esencial de la experiencia de Lourdes: momentos de oración, encuentro y fe para enfermos y voluntarios.</p>
           </div>
-          <img src="img/liturgia-1.webp" width="1000" height="666" alt="Voluntarios portan el cartel de Albacete, el estandarte de la Hospitalidad y las banderas." loading="lazy" decoding="async">
+          <img src="img/liturgia-1.webp" width="800" height="600" alt="Voluntarios portan el cartel de Albacete, el estandarte de la Hospitalidad y las banderas." loading="lazy" decoding="async">
         </div>
       </details>
       <details class="servicio-plegable" id="salas">
         <summary>
           <span class="s-icono"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7v12"/><path d="M3 15h18v4"/><path d="M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.8"/></svg></span>
-          <span class="s-cuerpo"><h2 class="s-titulo">Salas</h2><span class="s-texto">Acompaña a los enfermos en su día a día.</span></span>
+          <h2 class="s-titulo">Salas</h2>
+          <span class="s-texto">Acompaña a los enfermos en su día a día.</span>
           <span class="s-boton" aria-hidden="true"></span>
         </summary>
         <div class="s-detalle">
-          <div>
-          <p>Es el servicio con el contacto más directo con los enfermos: trabaja en sus habitaciones del Accueil Notre&#8209;Dame. Les ayuda a asearse, vestirse y prepararse, y también a comer, junto con Comedor. Los jóvenes de Salas vienen del ámbito sanitario.</p>
-          <p>Pide cercanía, paciencia y respeto: saber escuchar, respetar sus ritmos y cuidar su intimidad, sin que sientan que pierden autonomía.</p>
+          <div class="s-info">
+            <p class="s-intro">Es el servicio con el contacto más directo con los enfermos: trabaja en sus habitaciones del Accueil Notre&#8209;Dame.</p>
+            <ul class="s-lista">
+              <li>Les ayuda a asearse, vestirse y prepararse.</li>
+              <li>También les ayuda a comer, junto con Comedor.</li>
+            </ul>
+            <p class="s-nota">Los jóvenes de Salas vienen del ámbito sanitario.</p>
+            <ul class="s-chips" aria-label="Lo que pide este servicio">
+              <li>Cercanía</li>
+              <li>Paciencia</li>
+              <li>Respeto</li>
+            </ul>
+            <p>Saber escuchar, respetar sus ritmos y cuidar su intimidad, sin que sientan que pierden autonomía.</p>
           </div>
-          <img src="img/lourdes-enfermos.webp" width="1200" height="800" alt="Un peregrino en silla de ruedas saluda sonriente junto a un joven scout." loading="lazy" decoding="async">
+          <img src="img/lourdes-enfermos.webp" width="800" height="600" alt="Un peregrino en silla de ruedas saluda sonriente junto a un joven scout." loading="lazy" decoding="async">
         </div>
       </details>
       <p class="frase-final">Transporte, Comedor, Liturgia y Salas son piezas de un mismo equipo. Todos trabajan por una misma razón: <span class="resalte">que ningún enfermo se sienta solo</span>.</p>
     </section>
 
-    <nav class="paginador" aria-label="Siguiente tema">
+    <nav class="paginador" aria-label="Pasar de tema">
       <a class="anterior boton secundario" href="scouts.html"><span aria-hidden="true">←</span> Scouts</a>
       <a class="siguiente boton" href="test.html">Hacer el test <span aria-hidden="true">→</span></a>
     </nav>

@@ -6,13 +6,16 @@
   <title>Hospitalidad de Lourdes de Albacete</title>
   <meta name="description" content="Hospitalidad de Lourdes de Albacete: los signos de Lourdes, los jóvenes, los scouts y los servicios de la peregrinación con enfermos.">
   <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-cursiva.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header>
     <a class="marca" href="./">
-      <img src="img/simbolo.png" width="111" height="144" alt="">
+      <img src="img/simbolo.png" width="68" height="88" alt="">
       <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
     </a>
     <nav aria-label="Principal">
@@ -24,13 +27,16 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <div class="portada">
       <div>
         <h1>Lourdes: <em>fe, acogida y esperanza</em></h1>
         <p class="entrada">En Lourdes no importa tanto desde dónde vienes o qué servicio realizas, sino la disposición con la que llegas y las ganas que tienes de ponerte al servicio de los demás.</p>
       </div>
-      <img src="img/peregrinacion-1.webp" width="720" height="1260" alt="Peregrinos y voluntarios de la Hospitalidad de Albacete, con sus banderas, ante la basílica del Rosario de Lourdes." fetchpriority="high">
+      <picture>
+        <source media="(min-width: 48rem)" srcset="img/peregrinacion-escritorio.webp" width="600" height="750">
+        <img src="img/peregrinacion-movil.webp" width="600" height="450" alt="Peregrinos y voluntarios de la Hospitalidad de Albacete, con sus banderas, ante la basílica del Rosario de Lourdes." fetchpriority="high" decoding="async">
+      </picture>
     </div>
 
     <aside class="acceso-test" aria-label="Test de servicios">
@@ -57,14 +63,14 @@
         </li>
         <li class="mo-3">
           <a href="scouts.html">
-            <img src="img/scouts-2.webp" width="1089" height="596" alt="" loading="lazy" decoding="async">
+            <img src="img/scouts-2.webp" width="800" height="438" alt="" loading="lazy" decoding="async">
             <span class="mo-titulo">Los scouts <span aria-hidden="true">→</span></span>
             <span class="mo-frase">La unión entre el escultismo y la Hospitalidad comenzó en el año 2022.</span>
           </a>
         </li>
         <li class="mo-4">
           <a href="servicios.html">
-            <img src="img/transporte-1.webp" width="800" height="900" alt="" loading="lazy" decoding="async">
+            <img src="img/transporte-1.webp" width="693" height="520" alt="" loading="lazy" decoding="async">
             <span class="mo-titulo">Los servicios <span aria-hidden="true">→</span></span>
             <span class="mo-frase">Transporte, Comedor, Liturgia y Salas son piezas de un mismo equipo.</span>
           </a>
