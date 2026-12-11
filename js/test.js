@@ -47,6 +47,7 @@ function crearPregunta({ texto, respuestas, puntos }, numero) {
 function nuevaPartida() {
   preguntas = barajar(BANCO).slice(0, POR_PARTIDA).map((datos, i) => crearPregunta(datos, i + 1));
   contenedor.replaceChildren(...preguntas);
+  contenedor.dataset.sentido = 'adelante';
   barra.max = preguntas.length;
   mostrarPregunta(0);
 }

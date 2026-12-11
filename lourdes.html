@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="inicio tema">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header>
     <a class="marca" href="./">
-      <img src="img/simbolo.png" width="111" height="144" alt="">
+      <img src="img/simbolo.png" width="68" height="88" alt="">
       <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
     </a>
     <nav aria-label="Principal">
@@ -24,7 +25,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section id="signos" aria-labelledby="t-signos">
       <div class="cabecera-tema">
         <h1 id="t-signos">Signos de Lourdes</h1>
@@ -32,7 +33,7 @@
       </div>
       <ol class="signos">
         <li>
-          <div class="marco"><img src="img/lourdes-roca.webp" width="1200" height="800" alt="Una peregrina en silla de ruedas toca la roca de la gruta, acompañada por voluntarios." loading="lazy" decoding="async"></div>
+          <div class="marco"><img src="img/lourdes-roca.webp" width="800" height="600" alt="Una peregrina en silla de ruedas toca la roca de la gruta, acompañada por voluntarios." fetchpriority="high" decoding="async"></div>
           <div class="signo-pie">
             <span class="num" aria-hidden="true">1</span>
             <div>
@@ -42,7 +43,7 @@
           </div>
         </li>
         <li>
-          <div class="marco"><img src="img/lourdes-agua.webp" width="1200" height="800" alt="El manantial de la gruta, entre las rocas." loading="lazy" decoding="async"></div>
+          <div class="marco"><img src="img/lourdes-agua.webp" width="800" height="600" alt="El manantial de la gruta, entre las rocas." loading="lazy" decoding="async"></div>
           <div class="signo-pie">
             <span class="num" aria-hidden="true">2</span>
             <div>
@@ -62,7 +63,7 @@
           </div>
         </li>
         <li>
-          <div class="marco"><img src="img/lourdes-enfermos.webp" width="1200" height="800" alt="Un peregrino en silla de ruedas saluda sonriente junto a un joven scout." loading="lazy" decoding="async"></div>
+          <div class="marco"><img src="img/lourdes-enfermos.webp" width="800" height="600" alt="Un peregrino en silla de ruedas saluda sonriente junto a un joven scout." loading="lazy" decoding="async"></div>
           <div class="signo-pie">
             <span class="num" aria-hidden="true">4</span>
             <div>
@@ -72,10 +73,9 @@
           </div>
         </li>
       </ol>
-      <div class="separador" aria-hidden="true"><img src="img/simbolo.png" width="111" height="144" alt=""></div>
     </section>
 
-    <nav class="paginador" aria-label="Siguiente tema">
+    <nav class="paginador" aria-label="Pasar de tema">
       <a class="siguiente boton" href="jovenes.html">Jóvenes <span aria-hidden="true">→</span></a>
     </nav>
   </main>
