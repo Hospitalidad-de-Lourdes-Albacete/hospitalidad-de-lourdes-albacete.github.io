@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hospitalidad de Lourdes de Albacete</title>
-  <meta name="description" content="Web de la Hospitalidad de Lourdes de Albacete, en construcción.">
+  <meta name="description" content="Hospitalidad de Lourdes de Albacete: los signos de Lourdes, los jóvenes, los scouts y los servicios de la peregrinación con enfermos.">
   <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/icono-144.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="inicio">
@@ -17,7 +16,10 @@
       <span>Hospitalidad de Lourdes&nbsp;<em>Albacete</em></span>
     </a>
     <nav aria-label="Principal">
-      <a href="./#servicios">Servicios</a>
+      <a href="lourdes.html">Lourdes</a>
+      <a href="jovenes.html">Jóvenes</a>
+      <a href="scouts.html">Scouts</a>
+      <a href="servicios.html">Servicios</a>
       <a href="test.html">Test</a>
     </nav>
   </header>
@@ -25,43 +27,56 @@
   <main>
     <div class="portada">
       <div>
-        <h1>¿Qué servicio <em>encaja</em> contigo?</h1>
-        <p>Elige la respuesta que más te represente. No hay respuestas correctas ni incorrectas.</p>
-        <a class="boton" href="test.html">Hacer el test</a>
+        <h1>Lourdes: <em>fe, acogida y esperanza</em></h1>
+        <p class="entrada">En Lourdes no importa tanto desde dónde vienes o qué servicio realizas, sino la disposición con la que llegas y las ganas que tienes de ponerte al servicio de los demás.</p>
       </div>
+      <img src="img/peregrinacion-1.webp" width="720" height="1260" alt="Peregrinos y voluntarios de la Hospitalidad de Albacete, con sus banderas, ante la basílica del Rosario de Lourdes." fetchpriority="high">
     </div>
-    <section id="servicios" aria-labelledby="t-servicios">
-      <h2 id="t-servicios" class="oculto">Servicios</h2>
-      <article>
-        <div>
-          <h3>Transporte</h3>
-          <p>Acompañamos a los enfermos en sus desplazamientos.</p>
-        </div>
-      </article>
-      <article>
-        <div>
-          <h3>Comedor</h3>
-          <p>Preparamos los espacios de comida y servimos a los enfermos.</p>
-        </div>
-      </article>
-      <article>
-        <div>
-          <h3>Salas</h3>
-          <p>Acompañamos a los enfermos en su día a día.</p>
-        </div>
-      </article>
-      <article>
-        <div>
-          <h3>Liturgia</h3>
-          <p>Preparamos y acompañamos las celebraciones religiosas.</p>
-        </div>
-      </article>
+
+    <aside class="acceso-test" aria-label="Test de servicios">
+      <p>¿No sabes qué servicio encaja contigo?</p>
+      <a class="boton" href="test.html">Haz el test <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <section aria-labelledby="t-temas" class="temas">
+      <h2 id="t-temas">Conoce la Hospitalidad</h2>
+      <ul class="mosaico">
+        <li class="mo-1">
+          <a href="lourdes.html">
+            <img src="img/lourdes-luz.webp" width="675" height="1200" alt="" loading="lazy" decoding="async">
+            <span class="mo-titulo">Lourdes <span aria-hidden="true">→</span></span>
+            <span class="mo-frase">Cuatro signos que forman parte de la experiencia del santuario.</span>
+          </a>
+        </li>
+        <li class="mo-2">
+          <a href="jovenes.html">
+            <img src="img/jovenes-3.webp" width="629" height="549" alt="" loading="lazy" decoding="async">
+            <span class="mo-titulo">Los jóvenes <span aria-hidden="true">→</span></span>
+            <span class="mo-frase">Los jóvenes tenemos un papel fundamental en las peregrinaciones con enfermos.</span>
+          </a>
+        </li>
+        <li class="mo-3">
+          <a href="scouts.html">
+            <img src="img/scouts-2.webp" width="1089" height="596" alt="" loading="lazy" decoding="async">
+            <span class="mo-titulo">Los scouts <span aria-hidden="true">→</span></span>
+            <span class="mo-frase">La unión entre el escultismo y la Hospitalidad comenzó en el año 2022.</span>
+          </a>
+        </li>
+        <li class="mo-4">
+          <a href="servicios.html">
+            <img src="img/transporte-1.webp" width="800" height="900" alt="" loading="lazy" decoding="async">
+            <span class="mo-titulo">Los servicios <span aria-hidden="true">→</span></span>
+            <span class="mo-frase">Transporte, Comedor, Liturgia y Salas son piezas de un mismo equipo.</span>
+          </a>
+        </li>
+      </ul>
     </section>
+
   </main>
 
   <footer>
     <p>© 2026 Hospitalidad de Lourdes de Albacete. Todos los derechos reservados.</p>
-    <p>Página creada con asistencia de IA (Claude Sonnet 5.5).</p>
+    <p>Página creada con asistencia de IA (Claude Sonnet 5.5 y Claude Opus 5.5).</p>
   </footer>
 </body>
 </html>

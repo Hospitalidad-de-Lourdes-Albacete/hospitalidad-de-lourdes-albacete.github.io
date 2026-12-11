@@ -63,6 +63,8 @@ function mostrarPregunta(numero) {
 }
 
 function irA(numero) {
+  // El sentido decide por qué lado entra la pregunta (ver los efectos en estilos.css).
+  contenedor.dataset.sentido = numero < actual ? 'atras' : 'adelante';
   mostrarPregunta(numero);
   preguntas[numero].focus();
 }
@@ -79,19 +81,19 @@ function afinidades() {
   );
 }
 
-// Devuelve los servicios con mayor afinidad (varios si hay empate).
-function ganadores() {
+// Devuelve el servicio con mayor afinidad. Si hay empate, elige uno al azar entre los empatados.
+function ganador() {
   const afinidad = afinidades();
   const maxima = Math.max(...Object.values(afinidad));
-  return Object.keys(afinidad).filter((letra) => afinidad[letra] === maxima);
+  const empatados = Object.keys(afinidad).filter((letra) => afinidad[letra] === maxima);
+  return empatados[Math.floor(Math.random() * empatados.length)];
 }
 
 function mostrarResultado() {
-  const elegidos = ganadores().map((letra) => SERVICIOS[letra]);
+  const elegido = SERVICIOS[ganador()];
   Object.values(SERVICIOS).forEach((id) => {
-    document.getElementById(id).hidden = !elegidos.includes(id);
+    document.getElementById(id).hidden = id !== elegido;
   });
-  document.getElementById('empate').hidden = elegidos.length === 1;
   test.hidden = true;
   intro.hidden = true;
   resultado.hidden = false;
@@ -101,6 +103,8 @@ function mostrarResultado() {
 test.addEventListener('submit', (evento) => {
   evento.preventDefault();
   if (!preguntas[actual].querySelector('input:checked')) {
+    error.textContent = '';
+    void error.offsetWidth; // reinicia la animación del aviso si ya estaba visible
     error.textContent = 'Elige una respuesta para continuar.';
     return;
   }
