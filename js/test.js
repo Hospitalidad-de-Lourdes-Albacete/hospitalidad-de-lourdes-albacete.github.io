@@ -113,8 +113,14 @@ test.addEventListener('submit', (evento) => {
   else mostrarResultado();
 });
 
-test.addEventListener('change', () => { error.textContent = ''; });
-anterior.addEventListener('click', () => irA(actual - 1));
+// Al elegir una respuesta se pasa sola a la siguiente pregunta (o al resultado).
+let esperando = null;
+test.addEventListener('change', () => {
+  error.textContent = '';
+  clearTimeout(esperando);
+  esperando = setTimeout(() => test.requestSubmit(), 250); // deja ver la respuesta marcada
+});
+anterior.addEventListener('click', () => { clearTimeout(esperando); irA(actual - 1); });
 
 document.getElementById('repetir').addEventListener('click', () => {
   test.hidden = false;

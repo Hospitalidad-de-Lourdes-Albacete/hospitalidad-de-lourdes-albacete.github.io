@@ -323,6 +323,10 @@ body.tema .s-parte h3 { margin: 0 0 var(--esp-2); font: 600 1.5rem/1.15 var(--fu
 .s-chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); padding: 0; list-style: none; }
 .s-chips li { padding: var(--esp-1) var(--esp-4); border: 2px solid var(--color-llama-oscura); border-radius: 999px; }
 .s-detalle > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); box-shadow: var(--sombra); }
+.s-fotos { display: grid; gap: var(--esp-4); }
+.s-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); box-shadow: var(--sombra); }
+.s-fotos img.vertical { object-position: 50% 42%; }
+@media (min-width: 48rem) { .s-fotos img { aspect-ratio: 16 / 10; } }
 
 @media (min-width: 48rem) {
   .mosaico { grid-template-columns: 1.5fr 1fr 1fr; }
