@@ -136,14 +136,19 @@ input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .aviso { font-weight: 700; color: var(--color-acento); }
 .aviso:empty { margin: 0; }
 
-/* Resultados: título, texto y foto */
+/* Resultados: icono, título con el servicio destacado, texto, fotos y enlace al servicio */
 #resultado:focus { outline: none; }
 #resultado article { margin-bottom: var(--esp-5); padding: var(--esp-4); border: 1px solid var(--color-borde); border-top: 5px solid var(--color-llama); border-radius: var(--radio); box-shadow: var(--sombra); }
-#resultado h2 { margin-bottom: var(--esp-3); }
+.res-cab { display: flex; gap: var(--esp-4); align-items: center; margin-bottom: var(--esp-4); }
+.res-cab .s-icono { flex: none; }
+#resultado h2 { margin: 0; font-size: 1.875rem; line-height: 1.1; }
+#resultado h2 em { font-weight: 500; color: var(--color-acento); }
 .cuerpo { display: flow-root; }
-.cuerpo p { margin: 0; }
-.cuerpo img { float: right; width: 40%; height: auto; margin: var(--esp-1) 0 var(--esp-2) var(--esp-3); border-radius: var(--radio); }
-.foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-top: var(--esp-4); object-fit: cover; object-position: 50% 70%; border-radius: var(--radio); }
+.cuerpo p { margin: 0; font-size: 1.1875rem; }
+.cuerpo img { float: right; width: 40%; height: auto; margin: var(--esp-1) 0 var(--esp-2) var(--esp-3); border-radius: var(--radio); box-shadow: var(--sombra); }
+.foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: var(--esp-4); object-fit: cover; object-position: 50% 40%; border-radius: var(--radio); box-shadow: var(--sombra); }
+.res-enlace { margin: var(--esp-5) 0 0; }
+.servicio-plegable:target { box-shadow: 0 0 0 3px var(--color-llama); }
 
 /* Portada: texto con un resplandor de vela y la foto aparte, sin títulos encima */
 .portada { display: grid; gap: var(--esp-5); align-items: center; padding: var(--esp-6) 0 var(--esp-5); }
@@ -169,9 +174,15 @@ body.tema .signos h2 { margin-bottom: var(--esp-2); font-size: 1.75rem; }
 .acceso-test { display: flex; flex-wrap: wrap; gap: var(--esp-3) var(--esp-5); align-items: center; justify-content: center; padding: var(--esp-5) 0; text-align: center; border-block: 1px solid var(--color-borde); }
 .acceso-test p { margin: 0; font: 600 1.5rem/1.3 var(--fuente-titulo); color: var(--color-texto); }
 
-footer { margin-top: var(--esp-6); padding-bottom: var(--esp-5); font-size: 1rem; text-align: center; color: var(--color-texto-suave); }
-footer p { margin-bottom: var(--esp-2); }
-footer a { display: inline-block; padding: var(--esp-2); line-height: 28px; }
+footer { position: relative; margin-top: var(--esp-7); padding-block: var(--esp-6) var(--esp-5); font-size: 1rem; text-align: center; color: var(--color-texto-suave); border-top: 1px solid var(--color-borde); }
+footer::before { content: ""; position: absolute; top: -2px; left: 50%; width: 3rem; height: 3px; background: var(--color-llama); transform: translateX(-50%); }
+.pie-marca { display: flex; gap: var(--esp-3); align-items: center; justify-content: center; }
+.pie-marca img { width: auto; height: 44px; }
+.pie-marca p { margin: 0; font: 600 1.25rem/1.1 var(--fuente-titulo); color: var(--color-texto); }
+.pie-marca em { color: var(--color-acento); }
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 0 var(--esp-4); justify-content: center; margin: var(--esp-3) 0 var(--esp-4); padding: 0; list-style: none; }
+.pie-enlaces a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--esp-1); }
+.pie-legal { margin: 0 0 var(--esp-1); font-size: .9375rem; }
 
 @media (min-width: 48rem) {
   h1 { font-size: 2.75rem; }
@@ -179,6 +190,11 @@ footer a { display: inline-block; padding: var(--esp-2); line-height: 28px; }
   #intro { font-size: 1.125rem; }
   .marca { font-size: 1.5rem; }
   #resultado article { padding: var(--esp-5); }
+  #resultado h2 { font-size: 2.5rem; }
+  .cuerpo:has(img) { display: grid; grid-template-columns: 1fr 13rem; gap: var(--esp-5); align-items: start; }
+  .cuerpo img { grid-column: 2; grid-row: 1; float: none; width: 100%; margin: 0; box-shadow: 8px 8px 0 var(--color-llama); }
+  .cuerpo:has(img) p { grid-column: 1; grid-row: 1; }
+  .pie-marca p { font-size: 1.5rem; }
   html { scroll-padding-top: 5rem; }
   body > header { position: sticky; top: 0; z-index: 10; }
   body > header nav { width: auto; margin-left: auto; justify-content: flex-end; column-gap: var(--esp-4); font-size: 1.125rem; }
