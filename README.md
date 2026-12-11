@@ -16,4 +16,4 @@ Después, abre `http://localhost:8000`.
 
 ## Asistencia de IA
 
-Creada con asistencia de IA: Claude Sonnet 5.5.
+Creada con asistencia de IA: Claude Sonnet 5.5 y Claude Opus 5.5.

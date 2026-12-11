@@ -2,9 +2,11 @@
 
 Sitio web estático para la Hospitalidad de Lourdes de Albacete. Solo en español.
 
-**Estado (2026-12-08):** publicados la página provisional (`index.html`) y el test
-(`test.html`, `js/test.js`, `css/estilos.css`). Falta el texto de «cómo participar». La parte
-informativa no se construye todavía.
+**Estado (2026-12-11):** parte informativa por temas (portada con mosaico y una página por
+tema, en bloques cortos de texto con su foto; servicios en desplegables), sin publicar todavía.
+Los textos están resumidos del documento original: conviene que la asociación los revise. Test publicado (`test.html`, `js/test.js`). Falta el
+texto de «cómo participar». Los textos de la portada vienen del documento «Signos de Lourdes»
+de la organización (no se sube).
 
 **Fotos (orden expresa):** no pongas ni subas ninguna sin permiso de quien lleva el proyecto.
 Autorizadas: `img/*.webp`. No añadas avisos de autorización en la web. Cada foto nueva necesita
@@ -18,9 +20,8 @@ permiso. Los originales `.jpeg` no se suben.
 - Web: https://hospitalidad-de-lourdes-albacete.github.io/ (GitHub Pages desde `deployment`)
 - Tendrá dos partes: una informativa y un test que orienta sobre en qué servicio encaja mejor
   cada persona.
-- **La información es lo principal y el test es secundario.** La portada actual, centrada en el
-  test, es provisional: `index.html` tendrá una sección de información y el test quedará como un
-  acceso discreto.
+- **La información es lo principal y el test es secundario.** El test queda como un acceso
+  discreto al final de la portada y en el menú.
 
 ## Diseño
 
@@ -30,8 +31,11 @@ Respuestas con aspecto de botón. Variables en `css/estilos.css`; letras autoalo
 
 - Símbolo: el emblema de la web oficial (https://hospitalidadlourdesalbacete.org/), en
   `img/simbolo.png`, `img/favicon.png` e `img/icono-144.png`.
+- Botones: contorno ámbar (los secundarios, gris), letra normal sin negrita y flecha en ámbar.
+  Los efectos de movimiento van solo dentro de `prefers-reduced-motion: no-preference`.
 - En los resultados el título va aparte: nunca sobre una foto.
-- **Fotos solo en los resultados del test. Nunca en la portada ni en la lista de servicios.**
+- Fotos en los resultados del test y dentro de las secciones de la portada (decisión del
+  2026-12-10). Nunca con un título encima.
 - No gustan: azules, colores pastel, grandes paneles de color, arcos o semibóvedas, fondos
   oscuros ni rótulos pequeños encima de los títulos.
 
@@ -51,7 +55,11 @@ Respuestas con aspecto de botón. Variables en `css/estilos.css`; letras autoalo
 HTML, CSS y JavaScript sin dependencias ni build.
 
 ```
-index.html        # estructura y contenido
+index.html        # portada: lema, foto y mosaico de temas
+lourdes.html      # signos de Lourdes
+jovenes.html      # los jóvenes en la Hospitalidad
+scouts.html       # los scouts y otras formas de servir
+servicios.html    # los servicios, en desplegables (<details>)
 css/estilos.css   # variables y estilos
 test.html         # test de servicios
 js/preguntas.js   # banco de preguntas del test
@@ -85,7 +93,7 @@ Flujo: `dev` → `main` → `deployment`. Pasar de una rama a otra solo cuando s
 ```
 git worktree add "$TEMP/publicar" deployment
 cd "$TEMP/publicar"
-git rm -rq . && git checkout main -- index.html test.html css js img fonts
+git rm -rq . && git checkout main -- '*.html' css js img fonts
 git commit -m "Publicar: <qué cambia>" && git push
 cd - && git worktree remove "$TEMP/publicar"
 ```
@@ -94,8 +102,10 @@ Si la web usa `img/`, añádela a esa lista. Otras carpetas nuevas, igual.
 
 ## Arquitectura propuesta
 
-- Una sola página con `<header>`, `<nav>`, `<main>` y `<footer>`. Cada bloque es un
-  `<section id="…">` y la navegación apunta a esos ids.
+- Una página por tema, todas con el mismo `<header>`, `<nav>` y `<footer>`. En cada página
+  el título del tema es el único `<h1>`, y al final hay un paso al tema siguiente
+  (`.paginador`). Para textos largos, mejor partir en páginas o desplegables que alargar una
+  página.
 - Rutas relativas (`img/…`, no `/img/…`), para que funcione en una subcarpeta de GitHub Pages.
 - Colores, espaciado y tipografía salen de variables CSS en `:root`.
 - Sin sistema de traducción: la web es solo en español (`<html lang="es">`). Si algún día es
